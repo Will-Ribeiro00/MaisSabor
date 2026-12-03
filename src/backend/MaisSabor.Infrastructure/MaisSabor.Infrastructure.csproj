@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\MaisSabor.Domain\MaisSabor.Domain.csproj" />
     <ProjectReference Include="..\MaisSabor.Exception\MaisSabor.Exception.csproj" />
   </ItemGroup>
