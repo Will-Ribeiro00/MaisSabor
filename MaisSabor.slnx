@@ -1,1 +1,13 @@
-<Solution />
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/backend/">
+    <Project Path="src/backend/MaisSabor.Application/MaisSabor.Application.csproj" Id="a3658b42-7c98-44fa-8229-2f7bec053295" />
+    <Project Path="src/backend/MaisSabor.Communication/MaisSabor.Communication.csproj" Id="4b848cef-5564-4c20-bd3f-cf3423f70cfe" />
+    <Project Path="src/backend/MaisSabor.Domain/MaisSabor.Domain.csproj" Id="3bedb610-3a85-4777-a9a2-dfbbb684c672" />
+    <Project Path="src/backend/MaisSabor.Exception/MaisSabor.Exception.csproj" Id="26227fd6-03b8-40c2-8baf-8cb15b3e6dba" />
+    <Project Path="src/backend/MaisSabor.Infrastructure/MaisSabor.Infrastructure.csproj" Id="e4c4274e-fba4-44de-a310-bba1bca7aac4" />
+  </Folder>
+  <Folder Name="/src/frontend/">
+    <Project Path="src/frontend/MaisSabor.Wpf/MaisSabor.Wpf.csproj" Id="51702843-116e-4606-a042-5eef4294732e" />
+  </Folder>
+</Solution>
