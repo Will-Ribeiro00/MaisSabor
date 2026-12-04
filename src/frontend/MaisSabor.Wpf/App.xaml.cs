@@ -1,12 +1,46 @@
-﻿using System.Configuration;
-using System.Data;
+﻿using MaisSabor.Infrastructure;
+using MaisSabor.Infrastructure.Migrations;
+using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
 
 namespace MaisSabor.Wpf;
-/// <summary>
-/// Interaction logic for App.xaml
-/// </summary>
+
 public partial class App : Application
 {
+    private readonly ServiceProvider _serviceProvider;
+
+    public App()
+    {
+        var services = new ServiceCollection();
+
+        services.AddInfrastructure();
+        services.AddSingleton<MainWindow>();
+
+        _serviceProvider = services.BuildServiceProvider();
+    }
+
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+
+        MigrateDatabase();
+
+        var mainWindow = _serviceProvider.GetRequiredService<MainWindow>();
+        mainWindow.Show();
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        _serviceProvider.Dispose();
+
+        base.OnExit(e);
+    }
+
+    private void MigrateDatabase()
+    {
+        using var scope = _serviceProvider.CreateScope();
+        
+        DatabaseMigration.Migrate(scope.ServiceProvider);
+    }
 }
 
