@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\MaisSabor.Domain\MaisSabor.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -1,6 +1,8 @@
 ﻿using FluentMigrator.Runner;
 using FluentMigrator.Runner.Initialization;
+using MaisSabor.Domain.Repositories;
 using MaisSabor.Infrastructure.DataAccess;
+using MaisSabor.Infrastructure.DataAccess.Repositories;
 using MaisSabor.Infrastructure.Migrations;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,6 +17,7 @@ public static class DependencyInjectionExtension
 
         AddDbContext(services, connectionString);
         AddFluentMigrator(services, connectionString);
+        AddRepositories(services);
     }
 
     private static void AddDbContext(IServiceCollection services, string connectionString)
@@ -31,6 +34,11 @@ public static class DependencyInjectionExtension
                 .ScanIn(typeof(DatabaseMigration).Assembly).For.Migrations());
 
         services.Configure<RunnerOptions>(options => options.Tags = [EnvironmentTag()]);
+    }
+
+    private static void AddRepositories(IServiceCollection services)
+    {
+        services.AddScoped<IProductRepository, ProductRepository>();
     }
 
     private static string DatabaseFilePath()

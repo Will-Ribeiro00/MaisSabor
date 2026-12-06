@@ -1,11 +1,12 @@
-﻿using MaisSabor.Infrastructure;
+﻿using MaisSabor.Application;
+using MaisSabor.Infrastructure;
 using MaisSabor.Infrastructure.Migrations;
 using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
 
 namespace MaisSabor.Wpf;
 
-public partial class App : Application
+public partial class App : System.Windows.Application
 {
     private readonly ServiceProvider _serviceProvider;
 
@@ -13,6 +14,7 @@ public partial class App : Application
     {
         var services = new ServiceCollection();
 
+        services.AddApplication();
         services.AddInfrastructure();
         services.AddSingleton<MainWindow>();
 
