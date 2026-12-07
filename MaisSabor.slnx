@@ -10,4 +10,8 @@
   <Folder Name="/src/frontend/">
     <Project Path="src/frontend/MaisSabor.Wpf/MaisSabor.Wpf.csproj" Id="51702843-116e-4606-a042-5eef4294732e" />
   </Folder>
+  <Folder Name="/src/tests/">
+    <Project Path="src/tests/CommonTestUtilities/CommonTestUtilities.csproj" Id="c2493ffc-1b69-4ae2-96c1-5c301b651a52" />
+    <Project Path="src/tests/UseCase.Test/UseCase.Test.csproj" Id="924f4ea9-63a2-4fc8-b806-f2414a8cd6e4" />
+  </Folder>
 </Solution>
