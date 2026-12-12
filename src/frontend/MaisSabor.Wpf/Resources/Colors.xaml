@@ -1,0 +1,26 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Marca -->
+    <SolidColorBrush x:Key="Brown900Brush" Color="#2A1E16" />
+    <SolidColorBrush x:Key="Brown700Brush" Color="#4A3626" />
+    <SolidColorBrush x:Key="Gold600Brush" Color="#A2772F" />
+    <SolidColorBrush x:Key="Gold500Brush" Color="#B8893F" />
+    <SolidColorBrush x:Key="Gold100Brush" Color="#F3E6CF" />
+    <SolidColorBrush x:Key="Danger600Brush" Color="#962019" />
+
+    <!-- Fundos -->
+    <SolidColorBrush x:Key="Cream50Brush" Color="#FAF6F0" />
+    <SolidColorBrush x:Key="WhiteBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#E3D8C8" />
+
+    <!-- Texto -->
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#2A1E16" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#6B5B4E" />
+
+    <!-- Estados -->
+    <SolidColorBrush x:Key="Danger500Brush" Color="#B3261E" />
+    <SolidColorBrush x:Key="Danger50Brush" Color="#FBE9E7" />
+    <SolidColorBrush x:Key="Success500Brush" Color="#2E7D32" />
+    <SolidColorBrush x:Key="Success50Brush" Color="#E8F5E9" />
+
+</ResourceDictionary>

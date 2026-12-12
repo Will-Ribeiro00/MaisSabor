@@ -3,10 +3,75 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:MaisSabor.Wpf"
+        xmlns:vm="clr-namespace:MaisSabor.Wpf.ViewModels"
+        xmlns:views="clr-namespace:MaisSabor.Wpf.Views"
+        
+        d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        
+        Title="Mais Sabor"
+        
+        WindowState="Maximized"
+        MinWidth="1100"
+        MinHeight="650"
+        
+        Background="{StaticResource Cream50Brush}"
+        FontFamily="{StaticResource NunitoFontFamily}"
+        >
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:HomeViewModel}">
+            <views:HomeView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ProductsViewModel}">
+            <views:ProductsView/>
+        </DataTemplate>
+    </Window.Resources>
+    
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
+        <Grid Grid.Row="0" Background="{StaticResource Brown900Brush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center"
+                        Margin="28,0,0,0">
+                <Border Width="56"
+                        Height="56"
+                        CornerRadius="28"
+                        BorderThickness="2"
+                        BorderBrush="{StaticResource Gold500Brush}">
+                    <Image Source="/Resources/Images/mais_sabor_logo.png"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Border>
+
+                <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Navigation.CurrentViewModel.Title}"
+                               FontSize="24"
+                               FontWeight="ExtraBold"
+                               Foreground="{StaticResource WhiteBrush}"/>
+                    <TextBlock Text="Mais Sabor · Marmitaria e Lanche"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource Gold500Brush}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="Início"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Command="{Binding GoHomeCommand}"
+                    VerticalAlignment="Center"
+                    Margin="0,0,28,0"/>
+        </Grid>
+
+        <ContentControl Grid.Row="1" Content="{Binding Navigation.CurrentViewModel}"/>
     </Grid>
 </Window>
