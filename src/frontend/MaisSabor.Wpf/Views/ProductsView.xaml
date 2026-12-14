@@ -4,15 +4,109 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:MaisSabor.Wpf.ViewModels"
+             xmlns:enums="clr-namespace:MaisSabor.Domain.Enums;assembly=MaisSabor.Domain"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=vm:ProductsViewModel}"
              d:DesignWidth="1366"
              d:DesignHeight="620">
-    <Grid>
-        <TextBlock Text="Tela de Produtos"
-                   FontSize="24"
-                   Foreground="{StaticResource TextSecondaryBrush}"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"/>
+    <Grid Margin="32,24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Margin="0,0,24,0">
+            <TextBlock Text="Categorias"
+                   FontSize="20"
+                   FontWeight="ExtraBold"
+                   Foreground="{StaticResource TextPrimaryBrush}"
+                   Margin="0,0,0,12" />
+
+            <RadioButton Content="Todas"
+                     GroupName="Category"
+                     IsChecked="True"
+                     Style="{StaticResource FilterOptionStyle}"
+                     Command="{Binding SelectCategoryCommand}"
+                     CommandParameter="{x:Null}" />
+            <RadioButton Content="Proteínas"
+                     GroupName="Category"
+                     Style="{StaticResource FilterOptionStyle}"
+                     Command="{Binding SelectCategoryCommand}"
+                     CommandParameter="{x:Static enums:ProductCategory.Protein}" />
+            <RadioButton Content="Acompanhamentos"
+                     GroupName="Category"
+                     Style="{StaticResource FilterOptionStyle}"
+                     Command="{Binding SelectCategoryCommand}"
+                     CommandParameter="{x:Static enums:ProductCategory.SideDish}" />
+            <RadioButton Content="Bebidas"
+                     GroupName="Category"
+                     Style="{StaticResource FilterOptionStyle}"
+                     Command="{Binding SelectCategoryCommand}"
+                     CommandParameter="{x:Static enums:ProductCategory.Drink}" />
+            <RadioButton Content="Sobremesas"
+                     GroupName="Category"
+                     Style="{StaticResource FilterOptionStyle}"
+                     Command="{Binding SelectCategoryCommand}"
+                     CommandParameter="{x:Static enums:ProductCategory.Dessert}" />
+
+            <TextBlock Text="Situação"
+                       FontSize="20"
+                       FontWeight="ExtraBold"
+                       Foreground="{StaticResource TextPrimaryBrush}"
+                       Margin="0,16,0,12" />
+
+            <RadioButton Content="Ativos"
+                         GroupName="Status"
+                         IsChecked="True"
+                         Style="{StaticResource FilterOptionStyle}"
+                         Command="{Binding ShowActiveProductsCommand}" />
+            <RadioButton Content="Inativos"
+                         GroupName="Status"
+                         Style="{StaticResource FilterOptionStyle}"
+                         Command="{Binding ShowInactiveProductsCommand}" />
+        </StackPanel>
+        
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Products}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{StaticResource WhiteBrush}"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1.5"
+                            CornerRadius="12"
+                            Height="56"
+                            Padding="16,0"
+                            Margin="0,0,0,8">
+                            <Grid VerticalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="180" />
+                                    <ColumnDefinition Width="120" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0"
+                                       Text="{Binding Name}"
+                                       FontSize="17"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}" />
+
+                                <TextBlock Grid.Column="1"
+                                       Text="{Binding Category, Converter={StaticResource ProductCategoryToTextConverter}}"
+                                       FontSize="15"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextSecondaryBrush}" />
+
+                                <TextBlock Grid.Column="2"
+                                       Text="{Binding Price, StringFormat=C, TargetNullValue='—'}"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       HorizontalAlignment="Right" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
     </Grid>
 </UserControl>
