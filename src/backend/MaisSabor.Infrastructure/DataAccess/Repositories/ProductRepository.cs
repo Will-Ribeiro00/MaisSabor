@@ -20,4 +20,14 @@ internal class ProductRepository(MaisSaborDbContext dbContext) : IProductReposit
 
         return await query.OrderBy(p => p.Name).ToListAsync();
     }
+
+    public async Task<Product?> GetByName(string name)
+    {
+        var product = await _dbContext.Products.AsNoTracking().ToListAsync();
+
+        return product.FirstOrDefault(p =>
+            string.Equals(p.Name.Trim(), name.Trim(), StringComparison.OrdinalIgnoreCase));
+    }
+
+    public async Task Add(Product product) => await _dbContext.Products.AddAsync(product);
 }
