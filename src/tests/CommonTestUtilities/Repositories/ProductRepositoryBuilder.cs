@@ -8,8 +8,16 @@ namespace CommonTestUtilities.Repositories;
 public class ProductRepositoryBuilder
 {
     private readonly Mock<IProductRepository> _repository;
+    public Product? AddedProduct { get; private set; }
 
-    public ProductRepositoryBuilder() => _repository = new Mock<IProductRepository>();
+    public ProductRepositoryBuilder()
+    {
+        _repository = new Mock<IProductRepository>();
+
+        _repository
+            .Setup(repository => repository.Add(It.IsAny<Product>()))
+            .Callback<Product>(product => AddedProduct = product);
+    }
 
     public IProductRepository Build() => _repository.Object;
 
@@ -18,5 +26,12 @@ public class ProductRepositoryBuilder
         _repository
             .Setup(repository => repository.GetAll(isActive, category))
             .ReturnsAsync(products);
+    }
+
+    public void GetByName(Product product)
+    {
+        _repository
+            .Setup(repository => repository.GetByName(product.Name))
+            .ReturnsAsync(product);
     }
 }
