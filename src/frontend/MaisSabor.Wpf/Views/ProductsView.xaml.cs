@@ -21,4 +21,10 @@ public partial class ProductsView : UserControl
     {
         InitializeComponent();
     }
+
+    private void ProductsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (ProductsList.SelectedItem is not null)
+            ProductsList.ScrollIntoView(ProductsList.SelectedItem);
+    }
 }

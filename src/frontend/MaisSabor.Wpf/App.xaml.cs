@@ -2,6 +2,7 @@
 using MaisSabor.Infrastructure;
 using MaisSabor.Infrastructure.Migrations;
 using MaisSabor.Wpf.Services.Navigation;
+using MaisSabor.Wpf.Services.Toast;
 using MaisSabor.Wpf.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
@@ -20,6 +21,7 @@ public partial class App : System.Windows.Application
         services.AddInfrastructure();
 
         services.AddSingleton<INavigationService, NavigationService>();
+        services.AddSingleton<IToastService, ToastService>();
         services.AddTransient<HomeViewModel>();
         services.AddTransient<ProductsViewModel>();
         services.AddSingleton<MainViewModel>();

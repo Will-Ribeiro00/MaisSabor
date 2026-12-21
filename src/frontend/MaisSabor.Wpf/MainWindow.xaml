@@ -75,5 +75,46 @@
         </Grid>
 
         <ContentControl Grid.Row="1" Content="{Binding Navigation.CurrentViewModel}"/>
+
+        <Border Grid.RowSpan="2"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Margin="0,0,0,32"
+                Padding="20,14"
+                CornerRadius="10"
+                Background="{StaticResource Brown900Brush}"
+                IsHitTestVisible="False"
+                Visibility="{Binding Toast.IsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="16"
+                                  ShadowDepth="4"
+                                  Opacity="0.25"/>
+            </Border.Effect>
+
+            <StackPanel Orientation="Horizontal">
+                <Grid Width="32"
+                      Height="32"
+                      VerticalAlignment="Center"
+                      Margin="0,0,14,0">
+                    <Ellipse Fill="{StaticResource Success500Brush}"/>
+
+                    <Path Data="{StaticResource CheckIconGeometry}"
+                          Width="14"
+                          Height="14"
+                          Stretch="Uniform"
+                          Stroke="{StaticResource WhiteBrush}"
+                          StrokeThickness="2.5"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round"
+                          StrokeLineJoin="Round"/>
+                </Grid>
+
+                <TextBlock Text="{Binding Toast.Message}"
+                           FontSize="16"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource WhiteBrush}"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </Window>

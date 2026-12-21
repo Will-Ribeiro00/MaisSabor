@@ -6,9 +6,12 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources/Colors.xaml"/>
+                <ResourceDictionary Source="Resources/Icons.xaml"/>
                 <ResourceDictionary Source="Resources/Typography.xaml"/>
                 <ResourceDictionary Source="Resources/Converters.xaml"/>
                 <ResourceDictionary Source="Resources/Buttons.xaml"/>
+                <ResourceDictionary Source="Resources/Inputs.xaml"/>
+                <ResourceDictionary Source="Resources/Lists.xaml"/>
                 <ResourceDictionary Source="Resources/Filters.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>

@@ -5,6 +5,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:MaisSabor.Wpf.ViewModels"
              xmlns:enums="clr-namespace:MaisSabor.Domain.Enums;assembly=MaisSabor.Domain"
+             xmlns:rules="clr-namespace:MaisSabor.Domain.ValueObjects;assembly=MaisSabor.Domain"
+             xmlns:controls="clr-namespace:MaisSabor.Wpf.Controls"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=vm:ProductsViewModel}"
              d:DesignWidth="1366"
@@ -13,41 +15,46 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="250" />
             <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="380" />
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="0" Margin="0,0,24,0">
             <TextBlock Text="Categorias"
-                   FontSize="20"
-                   FontWeight="ExtraBold"
-                   Foreground="{StaticResource TextPrimaryBrush}"
-                   Margin="0,0,0,12" />
+                       FontSize="20"
+                       FontWeight="ExtraBold"
+                       Foreground="{StaticResource TextPrimaryBrush}"
+                       Margin="0,0,0,12" />
 
             <RadioButton Content="Todas"
-                     GroupName="Category"
-                     IsChecked="True"
-                     Style="{StaticResource FilterOptionStyle}"
-                     Command="{Binding SelectCategoryCommand}"
-                     CommandParameter="{x:Null}" />
+                         GroupName="Category"
+                         Style="{StaticResource FilterOptionStyle}"
+                         IsChecked="{Binding SelectedCategory, Mode=OneWay, Converter={StaticResource EqualsToBooleanConverter}, ConverterParameter={x:Null}}"
+                         Command="{Binding SelectCategoryCommand}"
+                         CommandParameter="{x:Null}" />
             <RadioButton Content="Proteínas"
-                     GroupName="Category"
-                     Style="{StaticResource FilterOptionStyle}"
-                     Command="{Binding SelectCategoryCommand}"
-                     CommandParameter="{x:Static enums:ProductCategory.Protein}" />
+                         GroupName="Category"
+                         Style="{StaticResource FilterOptionStyle}"
+                         IsChecked="{Binding SelectedCategory, Mode=OneWay, Converter={StaticResource EqualsToBooleanConverter}, ConverterParameter={x:Static enums:ProductCategory.Protein}}"
+                         Command="{Binding SelectCategoryCommand}"
+                         CommandParameter="{x:Static enums:ProductCategory.Protein}" />
             <RadioButton Content="Acompanhamentos"
-                     GroupName="Category"
-                     Style="{StaticResource FilterOptionStyle}"
-                     Command="{Binding SelectCategoryCommand}"
-                     CommandParameter="{x:Static enums:ProductCategory.SideDish}" />
+                         GroupName="Category"
+                         Style="{StaticResource FilterOptionStyle}"
+                         IsChecked="{Binding SelectedCategory, Mode=OneWay, Converter={StaticResource EqualsToBooleanConverter}, ConverterParameter={x:Static enums:ProductCategory.SideDish}}"
+                         Command="{Binding SelectCategoryCommand}"
+                         CommandParameter="{x:Static enums:ProductCategory.SideDish}" />
             <RadioButton Content="Bebidas"
-                     GroupName="Category"
-                     Style="{StaticResource FilterOptionStyle}"
-                     Command="{Binding SelectCategoryCommand}"
-                     CommandParameter="{x:Static enums:ProductCategory.Drink}" />
+                         GroupName="Category"
+                         Style="{StaticResource FilterOptionStyle}"
+                         IsChecked="{Binding SelectedCategory, Mode=OneWay, Converter={StaticResource EqualsToBooleanConverter}, ConverterParameter={x:Static enums:ProductCategory.Drink}}"
+                         Command="{Binding SelectCategoryCommand}"
+                         CommandParameter="{x:Static enums:ProductCategory.Drink}" />
             <RadioButton Content="Sobremesas"
-                     GroupName="Category"
-                     Style="{StaticResource FilterOptionStyle}"
-                     Command="{Binding SelectCategoryCommand}"
-                     CommandParameter="{x:Static enums:ProductCategory.Dessert}" />
+                         GroupName="Category"
+                         Style="{StaticResource FilterOptionStyle}"
+                         IsChecked="{Binding SelectedCategory, Mode=OneWay, Converter={StaticResource EqualsToBooleanConverter}, ConverterParameter={x:Static enums:ProductCategory.Dessert}}"
+                         Command="{Binding SelectCategoryCommand}"
+                         CommandParameter="{x:Static enums:ProductCategory.Dessert}" />
 
             <TextBlock Text="Situação"
                        FontSize="20"
@@ -57,56 +64,180 @@
 
             <RadioButton Content="Ativos"
                          GroupName="Status"
-                         IsChecked="True"
                          Style="{StaticResource FilterOptionStyle}"
+                         IsChecked="{Binding ShowActive, Mode=OneWay}"
                          Command="{Binding ShowActiveProductsCommand}" />
             <RadioButton Content="Inativos"
                          GroupName="Status"
                          Style="{StaticResource FilterOptionStyle}"
+                         IsChecked="{Binding ShowActive, Mode=OneWay, Converter={StaticResource InverseBooleanConverter}}"
                          Command="{Binding ShowInactiveProductsCommand}" />
         </StackPanel>
-        
-        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
-            <ItemsControl ItemsSource="{Binding Products}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Border Background="{StaticResource WhiteBrush}"
-                            BorderBrush="{StaticResource BorderBrush}"
-                            BorderThickness="1.5"
-                            CornerRadius="12"
-                            Height="56"
-                            Padding="16,0"
-                            Margin="0,0,0,8">
-                            <Grid VerticalAlignment="Center">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="180" />
-                                    <ColumnDefinition Width="120" />
-                                </Grid.ColumnDefinitions>
 
-                                <TextBlock Grid.Column="0"
-                                       Text="{Binding Name}"
-                                       FontSize="17"
-                                       FontWeight="Bold"
-                                       Foreground="{StaticResource TextPrimaryBrush}" />
+        <ListBox x:Name="ProductsList"
+                 Grid.Column="1"
+                 ItemsSource="{Binding Products}"
+                 SelectedItem="{Binding SelectedProduct}"
+                 ItemContainerStyle="{StaticResource ListRowStyle}"
+                 Background="Transparent"
+                 BorderThickness="0"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 SelectionChanged="ProductsList_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="180" />
+                            <ColumnDefinition Width="120" />
+                        </Grid.ColumnDefinitions>
 
-                                <TextBlock Grid.Column="1"
-                                       Text="{Binding Category, Converter={StaticResource ProductCategoryToTextConverter}}"
-                                       FontSize="15"
-                                       FontWeight="SemiBold"
-                                       Foreground="{StaticResource TextSecondaryBrush}" />
+                        <TextBlock Grid.Column="0"
+                                   Text="{Binding Name}"
+                                   FontSize="17"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource TextPrimaryBrush}" />
 
-                                <TextBlock Grid.Column="2"
-                                       Text="{Binding Price, StringFormat=C, TargetNullValue='—'}"
-                                       FontSize="16"
-                                       FontWeight="Bold"
-                                       Foreground="{StaticResource TextPrimaryBrush}"
-                                       HorizontalAlignment="Right" />
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </ScrollViewer>
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding Category, Converter={StaticResource ProductCategoryToTextConverter}}"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextSecondaryBrush}" />
+
+                        <TextBlock Grid.Column="2"
+                                   Text="{Binding Price, StringFormat=C, TargetNullValue='—'}"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                   HorizontalAlignment="Right" />
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Border Grid.Column="2"
+                Margin="24,0,0,0"
+                Padding="24"
+                VerticalAlignment="Top"
+                Background="{StaticResource WhiteBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1.5"
+                CornerRadius="16">
+            <StackPanel>
+                <TextBlock Text="Novo produto"
+                           FontSize="20"
+                           FontWeight="ExtraBold"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           Margin="0,0,0,16" />
+
+                <Border Background="{StaticResource Danger50Brush}"
+                        BorderBrush="{StaticResource Danger500Brush}"
+                        BorderThickness="1.5"
+                        CornerRadius="10"
+                        Padding="12"
+                        Margin="0,0,0,16">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding FormErrors.Count}" Value="0">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Path Grid.Column="0"
+                              Data="{StaticResource AlertIconGeometry}"
+                              Width="18"
+                              Height="18"
+                              Stretch="Uniform"
+                              VerticalAlignment="Top"
+                              Margin="0,1,10,0"
+                              Stroke="{StaticResource Danger500Brush}"
+                              StrokeThickness="2"
+                              StrokeStartLineCap="Round"
+                              StrokeEndLineCap="Round"
+                              StrokeLineJoin="Round" />
+
+                        <ItemsControl Grid.Column="1" ItemsSource="{Binding FormErrors}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource Danger600Brush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,2" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+
+                <TextBlock Style="{StaticResource FieldLabelStyle}">
+                    <Run Text="Nome" />
+                    <Run Text="*" Foreground="{StaticResource Danger500Brush}" />
+                </TextBlock>
+                <TextBox Style="{StaticResource TextInputStyle}"
+                         Text="{Binding FormName, UpdateSourceTrigger=PropertyChanged}"
+                         MaxLength="{x:Static rules:MaisSaborRuleConstants.PRODUCT_NAME_MAX_LENGTH}"
+                         Margin="0,0,0,16" />
+
+                <TextBlock Text="Categoria" Style="{StaticResource FieldLabelStyle}" />
+                <ComboBox Style="{StaticResource ComboBoxInputStyle}"
+                          ItemsSource="{Binding Categories}"
+                          SelectedItem="{Binding FormCategory}"
+                          Margin="0,0,0,16">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Converter={StaticResource ProductCategoryToTextConverter}}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Preço" Style="{StaticResource FieldLabelStyle}" />
+                    <TextBlock Text=" *"
+                               Style="{StaticResource FieldLabelStyle}"
+                               Foreground="{StaticResource Danger500Brush}"
+                               Visibility="{Binding IsPriceEnabled, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                </StackPanel>
+                <controls:MoneyTextBox Style="{StaticResource MoneyInputStyle}"
+                                       Value="{Binding FormPrice}"
+                                       IsEnabled="{Binding IsPriceEnabled}"
+                                       Margin="0,0,0,24" />
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Cancelar"
+                            Style="{StaticResource GhostButtonStyle}"
+                            Command="{Binding CancelFormCommand}"
+                            Margin="0,0,8,0" />
+                    <Button Style="{StaticResource PrimaryButtonStyle}"
+                            Command="{Binding RegisterProductCommand}"
+                            IsDefault="True">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource CheckIconGeometry}"
+                                  Width="16"
+                                  Height="16"
+                                  Stretch="Uniform"
+                                  VerticalAlignment="Center"
+                                  Margin="0,0,8,0"
+                                  Stroke="{StaticResource Brown900Brush}"
+                                  StrokeThickness="2.5"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round" />
+                            <TextBlock Text="Salvar" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Border>
     </Grid>
 </UserControl>

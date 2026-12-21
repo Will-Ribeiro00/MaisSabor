@@ -70,7 +70,7 @@ namespace MaisSabor.Exception {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to PRODUCT_NAME_ALREADY_EXISTS.
+        ///   Looks up a localized string similar to Já existe um produto com este nome..
         /// </summary>
         public static string PRODUCT_NAME_ALREADY_EXISTS {
             get {

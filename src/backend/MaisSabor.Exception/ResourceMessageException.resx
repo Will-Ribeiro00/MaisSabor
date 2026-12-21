@@ -133,7 +133,7 @@
     <value>Informe o preço. Bebidas e sobremesas precisam de preço.</value>
   </data>
   <data name="PRODUCT_NAME_ALREADY_EXISTS" xml:space="preserve">
-    <value>PRODUCT_NAME_ALREADY_EXISTS</value>
+    <value>Já existe um produto com este nome.</value>
   </data>
   <data name="PRODUCT_NAME_EXISTS_INACTIVE" xml:space="preserve">
     <value>Já existe um produto inativo com este nome. Reative-o no filtro "Inativos" em vez de cadastrar de novo.</value>
