@@ -16,7 +16,7 @@ public class RegisterProductUseCaseTest
     public async Task Success()
     {
         // Arrange
-        var request = RequestRegisterProductBuilder.Build();
+        var request = RequestProductBuilder.Build();
         var repository = new ProductRepositoryBuilder();
         var useCase = CreateUseCase(repository);
 
@@ -36,7 +36,7 @@ public class RegisterProductUseCaseTest
     public async Task SuccessNameTrimmed()
     {
         // Arrange
-        var request = RequestRegisterProductBuilder.Build();
+        var request = RequestProductBuilder.Build();
         var expectedName = request.Name;
         request.Name = $"   {request.Name}   ";
 
@@ -55,7 +55,7 @@ public class RegisterProductUseCaseTest
     public async Task SuccessPriceDiscardedForProtein()
     {
         // Arrange
-        var request = RequestRegisterProductBuilder.Build(ProductCategory.Protein);
+        var request = RequestProductBuilder.Build(ProductCategory.Protein);
         request.Price = 10;
 
         var repository = new ProductRepositoryBuilder();
@@ -73,7 +73,7 @@ public class RegisterProductUseCaseTest
     public async Task SuccessPriceDiscardedForSideDish()
     {
         // Arrange
-        var request = RequestRegisterProductBuilder.Build(ProductCategory.SideDish);
+        var request = RequestProductBuilder.Build(ProductCategory.SideDish);
         request.Price = 10;
 
         var repository = new ProductRepositoryBuilder();
@@ -91,7 +91,7 @@ public class RegisterProductUseCaseTest
     public async Task ErrorValidation()
     {
         // Arrange
-        var request = RequestRegisterProductBuilder.Build();
+        var request = RequestProductBuilder.Build();
         request.Name = string.Empty;
 
         var repository = new ProductRepositoryBuilder();
@@ -113,7 +113,7 @@ public class RegisterProductUseCaseTest
         // Arrange
         var existingProduct = ProductBuilder.Build();
 
-        var request = RequestRegisterProductBuilder.Build();
+        var request = RequestProductBuilder.Build();
         request.Name = existingProduct.Name;
 
         var repository = new ProductRepositoryBuilder();
@@ -136,7 +136,7 @@ public class RegisterProductUseCaseTest
         var existingProduct = ProductBuilder.Build();
         existingProduct.IsActive = false;
 
-        var request = RequestRegisterProductBuilder.Build();
+        var request = RequestProductBuilder.Build();
         request.Name = existingProduct.Name;
 
         var repository = new ProductRepositoryBuilder();

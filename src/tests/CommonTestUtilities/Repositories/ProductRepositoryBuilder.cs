@@ -34,4 +34,11 @@ public class ProductRepositoryBuilder
             .Setup(repository => repository.GetByName(product.Name))
             .ReturnsAsync(product);
     }
+
+    public void GetById(Product product)
+    {
+        _repository
+            .Setup(repository => repository.GetById(product.Id))
+            .ReturnsAsync(product);
+    }
 }

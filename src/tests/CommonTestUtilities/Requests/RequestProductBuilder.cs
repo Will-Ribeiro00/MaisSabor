@@ -5,7 +5,7 @@ using MaisSabor.Domain.Extensions;
 
 namespace CommonTestUtilities.Requests;
 
-public class RequestRegisterProductBuilder
+public class RequestProductBuilder
 {
     public static RequestProduct Build(ProductCategory category = ProductCategory.Drink)
     {

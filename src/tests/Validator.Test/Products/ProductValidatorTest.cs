@@ -1,20 +1,20 @@
 ﻿using CommonTestUtilities.Requests;
-using MaisSabor.Application.UseCases.Products.Register;
+using MaisSabor.Application.UseCases.Products;
 using MaisSabor.Domain.Enums;
 using MaisSabor.Domain.ValueObjects;
 using MaisSabor.Exception;
 using Shouldly;
 
-namespace Validator.Test.Products.Register;
+namespace Validator.Test.Products;
 
-public class RegisterProductValidatorTest
+public class ProductValidatorTest
 {
     [Fact]
     public void Success()
     {
         // Arrange
         var validator = new ProductValidator();
-        var request = RequestRegisterProductBuilder.Build();
+        var request = RequestProductBuilder.Build();
 
         // Act
         var result = validator.Validate(request);
@@ -30,7 +30,7 @@ public class RegisterProductValidatorTest
     {
         // Arrange
         var validator = new ProductValidator();
-        var request = RequestRegisterProductBuilder.Build(category);
+        var request = RequestProductBuilder.Build(category);
 
         // Act
         var result = validator.Validate(request);
@@ -44,7 +44,7 @@ public class RegisterProductValidatorTest
     {
         // Arrange
         var validator = new ProductValidator();
-        var request = RequestRegisterProductBuilder.Build(ProductCategory.Protein);
+        var request = RequestProductBuilder.Build(ProductCategory.Protein);
         request.Price = -10;
 
         // Act
@@ -59,7 +59,7 @@ public class RegisterProductValidatorTest
     {
         // Arrange
         var validator = new ProductValidator();
-        var request = RequestRegisterProductBuilder.Build(ProductCategory.SideDish);
+        var request = RequestProductBuilder.Build(ProductCategory.SideDish);
         request.Price = -10;
 
         // Act
@@ -76,7 +76,7 @@ public class RegisterProductValidatorTest
     {
         // Arrange
         var validator = new ProductValidator();
-        var request = RequestRegisterProductBuilder.Build();
+        var request = RequestProductBuilder.Build();
         request.Name = name;
 
         // Act
@@ -93,7 +93,7 @@ public class RegisterProductValidatorTest
     {
         // Arrange
         var validator = new ProductValidator();
-        var request = RequestRegisterProductBuilder.Build();
+        var request = RequestProductBuilder.Build();
         request.Name = new string('a', MaisSaborRuleConstants.PRODUCT_NAME_MAX_LENGTH + 1);
 
         // Act
@@ -110,7 +110,7 @@ public class RegisterProductValidatorTest
     {
         // Arrange
         var validator = new ProductValidator();
-        var request = RequestRegisterProductBuilder.Build();
+        var request = RequestProductBuilder.Build();
         request.Category = (ProductCategory)99;
 
         // Act
@@ -129,7 +129,7 @@ public class RegisterProductValidatorTest
     {
         // Arrange
         var validator = new ProductValidator();
-        var request = RequestRegisterProductBuilder.Build(category);
+        var request = RequestProductBuilder.Build(category);
         request.Price = null;
 
         // Act
@@ -148,7 +148,7 @@ public class RegisterProductValidatorTest
     {
         // Arrange
         var validator = new ProductValidator();
-        var request = RequestRegisterProductBuilder.Build();
+        var request = RequestProductBuilder.Build();
         request.Price = price;
 
         // Act
