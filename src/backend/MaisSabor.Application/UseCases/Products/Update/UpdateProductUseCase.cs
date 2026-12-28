@@ -42,6 +42,8 @@ public class UpdateProductUseCase(IProductRepository productRepository, IUnitOfW
         var message = existingProduct.IsActive
             ? ResourceMessageException.PRODUCT_NAME_ALREADY_EXISTS
             : ResourceMessageException.PRODUCT_NAME_EXISTS_INACTIVE;
+
+        throw new ConflictException(message);
     }
 
     private static void Validate(RequestProduct request)
