@@ -2,7 +2,7 @@
 
 namespace MaisSabor.Communication.Requests;
 
-public class RequestRegisterProduct
+public class RequestProduct
 {
     public string Name { get; set; } = string.Empty;
     public ProductCategory Category { get; set; }

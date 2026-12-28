@@ -7,9 +7,9 @@ namespace CommonTestUtilities.Requests;
 
 public class RequestRegisterProductBuilder
 {
-    public static RequestRegisterProduct Build(ProductCategory category = ProductCategory.Drink)
+    public static RequestProduct Build(ProductCategory category = ProductCategory.Drink)
     {
-        return new Faker<RequestRegisterProduct>()
+        return new Faker<RequestProduct>()
             .RuleFor(r => r.Name, f => f.Commerce.ProductName())
             .RuleFor(r => r.Category, _ => category)
             .RuleFor(r => r.Price, f => category.HasOwnPrice()

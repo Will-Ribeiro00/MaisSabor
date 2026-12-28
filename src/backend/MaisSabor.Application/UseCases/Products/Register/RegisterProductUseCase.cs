@@ -13,7 +13,7 @@ public class RegisterProductUseCase(IProductRepository productRepository, IUnitO
     private readonly IProductRepository _productRepository = productRepository;
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
-    public async Task<ResponseRegisteredProduct> Execute(RequestRegisterProduct request)
+    public async Task<ResponseRegisteredProduct> Execute(RequestProduct request)
     {
         Validate(request);
 
@@ -45,9 +45,9 @@ public class RegisterProductUseCase(IProductRepository productRepository, IUnitO
         };
     }
 
-    private static void Validate(RequestRegisterProduct request)
+    private static void Validate(RequestProduct request)
     {
-        var result = new RegisterProductValidator().Validate(request);
+        var result = new ProductValidator().Validate(request);
 
         if (result.IsValid is false)
             throw new ErrorOnValidationException([.. result.Errors.Select(e => e.ErrorMessage)]);

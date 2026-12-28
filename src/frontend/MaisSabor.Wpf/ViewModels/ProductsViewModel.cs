@@ -93,7 +93,7 @@ public partial class ProductsViewModel(
     {
         FormErrors.Clear();
 
-        var request = new RequestRegisterProduct
+        var request = new RequestProduct
         {
             Name = FormName,
             Category = FormCategory,

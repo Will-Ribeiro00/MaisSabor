@@ -1,5 +1,6 @@
 ﻿using MaisSabor.Application.UseCases.Products.GetAll;
 using MaisSabor.Application.UseCases.Products.Register;
+using MaisSabor.Application.UseCases.Products.Update;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace MaisSabor.Application;
@@ -15,5 +16,6 @@ public static class DependencyInjectionExtension
     {
         services.AddScoped<IGetProductsUseCase, GetProductsUseCase>();
         services.AddScoped<IRegisterProductUseCase, RegisterProductUseCase>();
+        services.AddScoped<IUpdateProductUseCase, UpdateProductUseCase>();
     }
 }

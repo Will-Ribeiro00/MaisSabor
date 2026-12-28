@@ -136,6 +136,12 @@
     <value>Já existe um produto com este nome.</value>
   </data>
   <data name="PRODUCT_NAME_EXISTS_INACTIVE" xml:space="preserve">
-    <value>Já existe um produto inativo com este nome. Reative-o no filtro "Inativos" em vez de cadastrar de novo.</value>
+    <value>Já existe um produto inativo com este nome. Reative-o no filtro "Inativos" ou use outro nome.</value>
+  </data>
+  <data name="PRODUCT_NOT_FOUND" xml:space="preserve">
+    <value>Produto não encontrado.</value>
+  </data>
+  <data name="PRODUCT_INACTIVE_CANNOT_EDIT" xml:space="preserve">
+    <value>Este produto está inativo. Reative-o antes de editar.</value>
   </data>
 </root>

@@ -4,11 +4,11 @@ using MaisSabor.Domain.Extensions;
 using MaisSabor.Domain.ValueObjects;
 using MaisSabor.Exception;
 
-namespace MaisSabor.Application.UseCases.Products.Register;
+namespace MaisSabor.Application.UseCases.Products;
 
-public class RegisterProductValidator : AbstractValidator<RequestRegisterProduct>
+public class ProductValidator : AbstractValidator<RequestProduct>
 {
-    public RegisterProductValidator()
+    public ProductValidator()
     {
        RuleFor(x => x.Name)
             .Cascade(CascadeMode.Stop)

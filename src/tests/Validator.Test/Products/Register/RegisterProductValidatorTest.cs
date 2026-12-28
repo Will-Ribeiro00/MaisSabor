@@ -13,7 +13,7 @@ public class RegisterProductValidatorTest
     public void Success()
     {
         // Arrange
-        var validator = new RegisterProductValidator();
+        var validator = new ProductValidator();
         var request = RequestRegisterProductBuilder.Build();
 
         // Act
@@ -29,7 +29,7 @@ public class RegisterProductValidatorTest
     public void SuccessWithoutPrice(ProductCategory category)
     {
         // Arrange
-        var validator = new RegisterProductValidator();
+        var validator = new ProductValidator();
         var request = RequestRegisterProductBuilder.Build(category);
 
         // Act
@@ -43,7 +43,7 @@ public class RegisterProductValidatorTest
     public void SuccessPriceIgnoredForProtein()
     {
         // Arrange
-        var validator = new RegisterProductValidator();
+        var validator = new ProductValidator();
         var request = RequestRegisterProductBuilder.Build(ProductCategory.Protein);
         request.Price = -10;
 
@@ -58,7 +58,7 @@ public class RegisterProductValidatorTest
     public void SuccessPriceIgnoredForSideDish()
     {
         // Arrange
-        var validator = new RegisterProductValidator();
+        var validator = new ProductValidator();
         var request = RequestRegisterProductBuilder.Build(ProductCategory.SideDish);
         request.Price = -10;
 
@@ -75,7 +75,7 @@ public class RegisterProductValidatorTest
     public void ErrorNameEmpty(string name)
     {
         // Arrange
-        var validator = new RegisterProductValidator();
+        var validator = new ProductValidator();
         var request = RequestRegisterProductBuilder.Build();
         request.Name = name;
 
@@ -92,7 +92,7 @@ public class RegisterProductValidatorTest
     public void ErrorNameTooLong()
     {
         // Arrange
-        var validator = new RegisterProductValidator();
+        var validator = new ProductValidator();
         var request = RequestRegisterProductBuilder.Build();
         request.Name = new string('a', MaisSaborRuleConstants.PRODUCT_NAME_MAX_LENGTH + 1);
 
@@ -109,7 +109,7 @@ public class RegisterProductValidatorTest
     public void ErrorCategoryInvalid()
     {
         // Arrange
-        var validator = new RegisterProductValidator();
+        var validator = new ProductValidator();
         var request = RequestRegisterProductBuilder.Build();
         request.Category = (ProductCategory)99;
 
@@ -128,7 +128,7 @@ public class RegisterProductValidatorTest
     public void ErrorPriceRequired(ProductCategory category)
     {
         // Arrange
-        var validator = new RegisterProductValidator();
+        var validator = new ProductValidator();
         var request = RequestRegisterProductBuilder.Build(category);
         request.Price = null;
 
@@ -147,7 +147,7 @@ public class RegisterProductValidatorTest
     public void ErrorPriceInvalid(int price)
     {
         // Arrange
-        var validator = new RegisterProductValidator();
+        var validator = new ProductValidator();
         var request = RequestRegisterProductBuilder.Build();
         request.Price = price;
 

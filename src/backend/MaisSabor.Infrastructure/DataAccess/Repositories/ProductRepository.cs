@@ -23,11 +23,12 @@ internal class ProductRepository(MaisSaborDbContext dbContext) : IProductReposit
 
     public async Task<Product?> GetByName(string name)
     {
-        var product = await _dbContext.Products.AsNoTracking().ToListAsync();
+        var products = await _dbContext.Products.AsNoTracking().ToListAsync();
 
-        return product.FirstOrDefault(p =>
-            string.Equals(p.Name.Trim(), name.Trim(), StringComparison.OrdinalIgnoreCase));
+        return products.FirstOrDefault(p => string.Equals(p.Name.Trim(), name.Trim(), StringComparison.OrdinalIgnoreCase));
     }
+
+    public async Task<Product?> GetById(int id) => await _dbContext.Products.FirstOrDefaultAsync(p => p.Id == id);
 
     public async Task Add(Product product) => await _dbContext.Products.AddAsync(product);
 }

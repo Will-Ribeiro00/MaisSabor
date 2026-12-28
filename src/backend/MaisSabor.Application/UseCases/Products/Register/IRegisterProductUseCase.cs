@@ -5,5 +5,5 @@ namespace MaisSabor.Application.UseCases.Products.Register;
 
 public interface IRegisterProductUseCase
 {
-    Task<ResponseRegisteredProduct> Execute(RequestRegisterProduct request);
+    Task<ResponseRegisteredProduct> Execute(RequestProduct request);
 }

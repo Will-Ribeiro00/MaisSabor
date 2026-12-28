@@ -70,6 +70,15 @@ namespace MaisSabor.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Este produto está inativo. Reative-o antes de editar..
+        /// </summary>
+        public static string PRODUCT_INACTIVE_CANNOT_EDIT {
+            get {
+                return ResourceManager.GetString("PRODUCT_INACTIVE_CANNOT_EDIT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Já existe um produto com este nome..
         /// </summary>
         public static string PRODUCT_NAME_ALREADY_EXISTS {
@@ -88,7 +97,7 @@ namespace MaisSabor.Exception {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Já existe um produto inativo com este nome. Reative-o no filtro &quot;Inativos&quot; em vez de cadastrar de novo..
+        ///   Looks up a localized string similar to Já existe um produto inativo com este nome. Reative-o no filtro &quot;Inativos&quot; ou use outro nome..
         /// </summary>
         public static string PRODUCT_NAME_EXISTS_INACTIVE {
             get {
@@ -102,6 +111,15 @@ namespace MaisSabor.Exception {
         public static string PRODUCT_NAME_TOO_LONG {
             get {
                 return ResourceManager.GetString("PRODUCT_NAME_TOO_LONG", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Produto não encontrado..
+        /// </summary>
+        public static string PRODUCT_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("PRODUCT_NOT_FOUND", resourceCulture);
             }
         }
         
