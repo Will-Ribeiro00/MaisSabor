@@ -99,14 +99,11 @@
                     <Ellipse Fill="{StaticResource Success500Brush}"/>
 
                     <Path Data="{StaticResource CheckIconGeometry}"
+                          Style="{StaticResource IconStyle}"
                           Width="14"
                           Height="14"
-                          Stretch="Uniform"
-                          Stroke="{StaticResource WhiteBrush}"
                           StrokeThickness="2.5"
-                          StrokeStartLineCap="Round"
-                          StrokeEndLineCap="Round"
-                          StrokeLineJoin="Round"/>
+                          Stroke="{StaticResource WhiteBrush}" />
                 </Grid>
 
                 <TextBlock Text="{Binding Toast.Message}"

@@ -12,6 +12,7 @@
                 <ResourceDictionary Source="Resources/Buttons.xaml"/>
                 <ResourceDictionary Source="Resources/Inputs.xaml"/>
                 <ResourceDictionary Source="Resources/Lists.xaml"/>
+                <ResourceDictionary Source="Resources/ScrollBars.xaml"/>
                 <ResourceDictionary Source="Resources/Filters.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>

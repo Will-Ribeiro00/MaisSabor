@@ -60,7 +60,7 @@ public partial class ProductsViewModel(
     private bool HasChanges => SelectedProduct is not null
         && (FormName.Trim() != SelectedProduct.Name
             || FormCategory != SelectedProduct.Category
-            || FormPrice! != SelectedProduct.Price);
+            || FormPrice != SelectedProduct.Price);
 
     private bool CanSave => !IsEditing || HasChanges;
 
@@ -147,13 +147,13 @@ public partial class ProductsViewModel(
     }
 
     partial void OnSelectedProductChanged(ResponseProduct? value) => FillForm();
+
     partial void OnFormCategoryChanged(ProductCategory value)
     {
         if (value.HasOwnPrice() is false)
             FormPrice = null;
     }
 
-    [RelayCommand]
     private async Task<int> RegisterOrUpdate(RequestProduct request)
     {
         if (SelectedProduct is null)
@@ -189,7 +189,7 @@ public partial class ProductsViewModel(
         FormErrors.Clear();
 
         FormName = SelectedProduct?.Name ?? string.Empty;
-        FormCategory = SelectedProduct?.Category ?? ProductCategory.Protein;
+        FormCategory = SelectedProduct?.Category ?? SelectedCategory ?? ProductCategory.Protein;
         FormPrice = SelectedProduct?.Price;
     }
 }
