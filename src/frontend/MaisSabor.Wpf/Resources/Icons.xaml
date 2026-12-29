@@ -6,4 +6,19 @@
     <StreamGeometry x:Key="ChevronDownIconGeometry">M6 9L12 15L18 9</StreamGeometry>
     <!-- icone_alerta -->
     <StreamGeometry x:Key="AlertIconGeometry">M21.73 18L13.73 4C13.5556 3.6922 13.3026 3.43618 12.9969 3.25806C12.6913 3.07995 12.3438 2.9861 11.99 2.9861C11.6362 2.9861 11.2888 3.07995 10.9831 3.25806C10.6774 3.43618 10.4244 3.6922 10.25 4L2.25001 18C2.07369 18.3054 1.98123 18.6519 1.98201 19.0045C1.9828 19.3571 2.07678 19.7032 2.25445 20.0078C2.43212 20.3124 2.68715 20.5646 2.9937 20.7388C3.30025 20.9131 3.64741 21.0032 4.00001 21H20C20.3509 20.9996 20.6955 20.907 20.9993 20.7313C21.303 20.5556 21.5552 20.3031 21.7305 19.9991C21.9058 19.6951 21.998 19.3504 21.998 18.9995C21.9979 18.6486 21.9055 18.3039 21.73 18Z M12 9V13M12 17H12.01</StreamGeometry>
+    <!-- icone_mais -->
+    <StreamGeometry x:Key="PlusIconGeometry">M12 5V19M5 12H19</StreamGeometry>
+    <!-- icone_lapis -->
+    <StreamGeometry x:Key="PencilIconGeometry">M17 3C18.1 1.9 19.9 1.7 21.2 3C22.5 4.3 22.1 5.9 21 7L7.5 20.5L2 22L3.5 16.5L17 3Z M15 5L19 9 M3.5 16.5L7.5 20.5</StreamGeometry>
+
+    <Style x:Key="IconStyle" TargetType="Path">
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="StrokeThickness" Value="2" />
+        <Setter Property="StrokeStartLineCap" Value="Round" />
+        <Setter Property="StrokeEndLineCap" Value="Round" />
+        <Setter Property="StrokeLineJoin" Value="Round" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
 </ResourceDictionary>

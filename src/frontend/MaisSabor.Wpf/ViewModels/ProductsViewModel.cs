@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using MaisSabor.Application.UseCases.Products.GetAll;
 using MaisSabor.Application.UseCases.Products.Register;
+using MaisSabor.Application.UseCases.Products.Update;
 using MaisSabor.Communication.Requests;
 using MaisSabor.Communication.Responses;
 using MaisSabor.Domain.Enums;
@@ -15,10 +16,12 @@ namespace MaisSabor.Wpf.ViewModels;
 public partial class ProductsViewModel(
     IGetProductsUseCase getProductsUseCase,
     IRegisterProductUseCase registerProductUseCase,
+    IUpdateProductUseCase updateProductUseCase,
     IToastService toastService) : ScreenViewModel
 {
     private readonly IGetProductsUseCase _getProductsUseCase = getProductsUseCase;
     private readonly IRegisterProductUseCase _registerProductUseCase = registerProductUseCase;
+    private readonly IUpdateProductUseCase _updateProductUseCase = updateProductUseCase;
     private readonly IToastService _toastService = toastService;
 
     public override string Title => "Produtos";
@@ -34,19 +37,32 @@ public partial class ProductsViewModel(
     private ProductCategory? _selectedCategory;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsEditing))]
+    [NotifyCanExecuteChangedFor(nameof(SaveProductCommand))]
     private ResponseProduct? _selectedProduct;
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveProductCommand))]
     private string _formName = string.Empty;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsPriceEnabled))]
+    [NotifyCanExecuteChangedFor(nameof(SaveProductCommand))]
     private ProductCategory _formCategory = ProductCategory.Protein;
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveProductCommand))]
     private decimal? _formPrice;
 
     public bool IsPriceEnabled => FormCategory.HasOwnPrice();
+    public bool IsEditing => SelectedProduct is not null;
+
+    private bool HasChanges => SelectedProduct is not null
+        && (FormName.Trim() != SelectedProduct.Name
+            || FormCategory != SelectedProduct.Category
+            || FormPrice! != SelectedProduct.Price);
+
+    private bool CanSave => !IsEditing || HasChanges;
 
     public override void OnNavigatedTo() => LoadProductsCommand.Execute(null);
 
@@ -65,6 +81,8 @@ public partial class ProductsViewModel(
 
         foreach (var product in products)
             Products.Add(product);
+
+        SelectedProduct = ShowActive ? Products.FirstOrDefault() : null;
     }
 
     [RelayCommand]
@@ -89,7 +107,20 @@ public partial class ProductsViewModel(
     }
 
     [RelayCommand]
-    private async Task RegisterProduct()
+    private void NewProduct()
+    {
+        SelectedProduct = null;
+        FillForm();
+    }
+
+    [RelayCommand]
+    private void EditProduct(ResponseProduct product) => SelectedProduct = product;
+
+    [RelayCommand]
+    private void CancelForm() => FillForm();
+
+    [RelayCommand(CanExecute = nameof(CanSave))]
+    private async Task SaveProduct()
     {
         FormErrors.Clear();
 
@@ -102,46 +133,63 @@ public partial class ProductsViewModel(
 
         try
         {
-            var response = await _registerProductUseCase.Execute(request);
+            var productId = await RegisterOrUpdate(request);
 
-            _toastService.Show($"Produto cadastrado com sucesso: \"{FormName.Trim()}\"");
-
-            ClearForm();
-            await ShowProduct(response.Id, request.Category);
+            await ShowProduct(productId, request.Category);
         }
         catch (MaisSaborBaseException ex)
         {
             foreach (var message in ex.GetErrorMessages())
+            {
                 FormErrors.Add(message);
+            }
         }
     }
 
-    [RelayCommand]
-    private void CancelForm()
-    {
-        FormErrors.Clear();
-        ClearForm();
-    }
-
+    partial void OnSelectedProductChanged(ResponseProduct? value) => FillForm();
     partial void OnFormCategoryChanged(ProductCategory value)
     {
-        if (!value.HasOwnPrice())
+        if (value.HasOwnPrice() is false)
             FormPrice = null;
+    }
+
+    [RelayCommand]
+    private async Task<int> RegisterOrUpdate(RequestProduct request)
+    {
+        if (SelectedProduct is null)
+        {
+            var response = await _registerProductUseCase.Execute(request);
+            _toastService.Show($"Produto cadastrado com sucesso: \"{request.Name.Trim()}\"");
+
+            return response.Id;
+        }
+
+        var productId = SelectedProduct.Id;
+
+        await _updateProductUseCase.Execute(productId, request);
+        _toastService.Show($"Produto alterado com sucesso: \"{request.Name.Trim()}\"");
+
+        return productId;
     }
 
     private async Task ShowProduct(int productId, ProductCategory category)
     {
         ShowActive = true;
-        SelectedCategory = category;
+
+        if(SelectedCategory is not null)
+            SelectedCategory = category;
 
         await LoadProducts();
 
         SelectedProduct = Products.FirstOrDefault(product => product.Id == productId);
     }
 
-    private void ClearForm()
+    private void FillForm()
     {
-        FormName = string.Empty;
-        FormPrice = null;
+        FormErrors.Clear();
+
+        FormName = SelectedProduct?.Name ?? string.Empty;
+        FormCategory = SelectedProduct?.Category ?? ProductCategory.Protein;
+        FormPrice = SelectedProduct?.Price;
     }
 }

@@ -74,46 +74,97 @@
                          Command="{Binding ShowInactiveProductsCommand}" />
         </StackPanel>
 
-        <ListBox x:Name="ProductsList"
-                 Grid.Column="1"
-                 ItemsSource="{Binding Products}"
-                 SelectedItem="{Binding SelectedProduct}"
-                 ItemContainerStyle="{StaticResource ListRowStyle}"
-                 Background="Transparent"
-                 BorderThickness="0"
-                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                 SelectionChanged="ProductsList_SelectionChanged">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="180" />
-                            <ColumnDefinition Width="120" />
-                        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Column="0"
-                                   Text="{Binding Name}"
-                                   FontSize="17"
-                                   FontWeight="Bold"
-                                   Foreground="{StaticResource TextPrimaryBrush}" />
+            <Button Grid.Row="0"
+            Style="{StaticResource PrimaryButtonStyle}"
+            Command="{Binding NewProductCommand}"
+            HorizontalAlignment="Right"
+            Margin="0,0,0,12">
+                <StackPanel Orientation="Horizontal">
+                    <Path Data="{StaticResource PlusIconGeometry}"
+                  Style="{StaticResource IconStyle}"
+                  Stroke="{StaticResource Brown900Brush}"
+                  Margin="0,0,8,0" />
+                    <TextBlock Text="Novo produto" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
 
-                        <TextBlock Grid.Column="1"
-                                   Text="{Binding Category, Converter={StaticResource ProductCategoryToTextConverter}}"
-                                   FontSize="15"
-                                   FontWeight="SemiBold"
-                                   Foreground="{StaticResource TextSecondaryBrush}" />
+            <ListBox x:Name="ProductsList"
+                     Grid.Row="1"
+                     ItemsSource="{Binding Products}"
+                     SelectedItem="{Binding SelectedProduct}"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     SelectionChanged="ProductsList_SelectionChanged">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource ListRowStyle}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding DataContext.ShowActive, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="False">
+                                <Setter Property="Focusable" Value="False" />
+                                <Setter Property="Cursor" Value="Arrow" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.Column="2"
-                                   Text="{Binding Price, StringFormat=C, TargetNullValue='—'}"
-                                   FontSize="16"
-                                   FontWeight="Bold"
-                                   Foreground="{StaticResource TextPrimaryBrush}"
-                                   HorizontalAlignment="Right" />
-                    </Grid>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Name}"
+                                           FontSize="17"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource TextPrimaryBrush}"
+                                           TextTrimming="CharacterEllipsis" />
+
+                                <TextBlock Text="{Binding Category, Converter={StaticResource ProductCategoryToTextConverter}}"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextSecondaryBrush}" />
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding Price, StringFormat=C, TargetNullValue='—'}"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       VerticalAlignment="Center"
+                                       Margin="16,0,0,0" />
+
+                            <Button Grid.Column="2"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Height="36"
+                                    Padding="12,0"
+                                    FontSize="15"
+                                    Margin="16,0,0,0"
+                                    Command="{Binding DataContext.EditProductCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                    CommandParameter="{Binding}"
+                                    Visibility="{Binding DataContext.ShowActive, RelativeSource={RelativeSource AncestorType=ListBox}, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource PencilIconGeometry}"
+                                          Style="{StaticResource IconStyle}"
+                                          Stroke="{StaticResource Brown900Brush}"
+                                          Margin="0,0,8,0" />
+
+                                    <TextBlock Text="Editar" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
 
         <Border Grid.Column="2"
                 Margin="24,0,0,0"
@@ -124,11 +175,21 @@
                 BorderThickness="1.5"
                 CornerRadius="16">
             <StackPanel>
-                <TextBlock Text="Novo produto"
-                           FontSize="20"
+                <TextBlock FontSize="20"
                            FontWeight="ExtraBold"
                            Foreground="{StaticResource TextPrimaryBrush}"
-                           Margin="0,0,0,16" />
+                           Margin="0,0,0,16">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Text" Value="Novo Produto"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsEditing}" Value="True">
+                                    <Setter Property="Text" Value="Editar Produto"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
 
                 <Border Background="{StaticResource Danger50Brush}"
                         BorderBrush="{StaticResource Danger500Brush}"
@@ -219,7 +280,7 @@
                             Command="{Binding CancelFormCommand}"
                             Margin="0,0,8,0" />
                     <Button Style="{StaticResource PrimaryButtonStyle}"
-                            Command="{Binding RegisterProductCommand}"
+                            Command="{Binding SaveProductCommand}"
                             IsDefault="True">
                         <StackPanel Orientation="Horizontal">
                             <Path Data="{StaticResource CheckIconGeometry}"
@@ -233,7 +294,19 @@
                                   StrokeStartLineCap="Round"
                                   StrokeEndLineCap="Round"
                                   StrokeLineJoin="Round" />
-                            <TextBlock Text="Salvar" VerticalAlignment="Center" />
+
+                            <TextBlock VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Text" Value="Salvar novo produto"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsEditing}" Value="True">
+                                                <Setter Property="Text" Value="Salvar alterações"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
                         </StackPanel>
                     </Button>
                 </StackPanel>
