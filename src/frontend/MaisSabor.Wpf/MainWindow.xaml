@@ -35,7 +35,9 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" Background="{StaticResource Brown900Brush}">
+        <Grid Grid.Row="0" 
+              Background="{StaticResource Brown900Brush}"
+              IsEnabled="{Binding Dialog.IsOpen, Converter={StaticResource InverseBooleanConverter}}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
@@ -74,7 +76,9 @@
                     Margin="0,0,28,0"/>
         </Grid>
 
-        <ContentControl Grid.Row="1" Content="{Binding Navigation.CurrentViewModel}"/>
+        <ContentControl Grid.Row="1" 
+                        Content="{Binding Navigation.CurrentViewModel}"
+                        IsEnabled="{Binding Dialog.IsOpen, Converter={StaticResource InverseBooleanConverter}}"/>
 
         <Border Grid.RowSpan="2"
                 HorizontalAlignment="Center"
@@ -112,6 +116,58 @@
                            Foreground="{StaticResource WhiteBrush}"
                            VerticalAlignment="Center"/>
             </StackPanel>
+        </Border>
+
+        <Border Grid.RowSpan="2"
+                Background="{StaticResource OverlayBrush}"
+                Visibility="{Binding Dialog.IsOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Border Width="440"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Padding="28"
+                    Background="{StaticResource WhiteBrush}"
+                    CornerRadius="16">
+                <StackPanel>
+                    <Grid Width="56"
+                          Height="56"
+                          HorizontalAlignment="Left"
+                          Margin="0,0,0,16">
+                        <Ellipse Fill="{StaticResource Gold100Brush}" />
+                        
+                        <Path Data="{StaticResource AlertIconGeometry}"
+                              Style="{StaticResource IconStyle}"
+                              Width="28"
+                              Height="28"
+                              Stroke="{StaticResource Brown900Brush}" />
+                    </Grid>
+
+                    <TextBlock Text="{Binding Dialog.Title}"
+                               FontSize="20"
+                               FontWeight="ExtraBold"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,8" />
+                    
+                    <TextBlock Text="{Binding Dialog.Message}"
+                               FontSize="15"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,24" />
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="{Binding Dialog.CancelText}"
+                                Style="{StaticResource GhostButtonStyle}"
+                                Command="{Binding Dialog.CancelCommand}"
+                                IsDefault="True"
+                                IsCancel="True"
+                                Margin="0,0,8,0" />
+                        
+                        <Button Content="{Binding Dialog.AcceptText}"
+                                Style="{StaticResource DangerButtonStyle}"
+                                Command="{Binding Dialog.AcceptCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
         </Border>
     </Grid>
 </Window>

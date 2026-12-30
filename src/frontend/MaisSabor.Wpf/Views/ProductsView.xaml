@@ -96,11 +96,9 @@
 
             <ListBox x:Name="ProductsList"
                      Grid.Row="1"
+                     Style="{StaticResource ListStyle}"
                      ItemsSource="{Binding Products}"
-                     SelectedItem="{Binding SelectedProduct}"
-                     Background="Transparent"
-                     BorderThickness="0"
-                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     SelectedItem="{Binding SelectedProduct, Mode=OneWay}"
                      SelectionChanged="ProductsList_SelectionChanged">
                 <ListBox.ItemContainerStyle>
                     <Style TargetType="ListBoxItem" BasedOn="{StaticResource ListRowStyle}">

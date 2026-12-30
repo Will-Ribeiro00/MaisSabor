@@ -12,6 +12,7 @@
     <SolidColorBrush x:Key="Cream50Brush" Color="#FAF6F0" />
     <SolidColorBrush x:Key="WhiteBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="BorderBrush" Color="#E3D8C8" />
+    <SolidColorBrush x:Key="OverlayBrush" Color="#2A1E16" Opacity="0.7" />
 
     <!-- Texto -->
     <SolidColorBrush x:Key="TextPrimaryBrush" Color="#2A1E16" />

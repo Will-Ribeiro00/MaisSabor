@@ -8,6 +8,7 @@ using MaisSabor.Communication.Responses;
 using MaisSabor.Domain.Enums;
 using MaisSabor.Domain.Extensions;
 using MaisSabor.Exception.ExceptionsBase;
+using MaisSabor.Wpf.Services.Dialog;
 using MaisSabor.Wpf.Services.Toast;
 using System.Collections.ObjectModel;
 
@@ -17,11 +18,13 @@ public partial class ProductsViewModel(
     IGetProductsUseCase getProductsUseCase,
     IRegisterProductUseCase registerProductUseCase,
     IUpdateProductUseCase updateProductUseCase,
+    IDialogService dialogService,
     IToastService toastService) : ScreenViewModel
 {
     private readonly IGetProductsUseCase _getProductsUseCase = getProductsUseCase;
     private readonly IRegisterProductUseCase _registerProductUseCase = registerProductUseCase;
     private readonly IUpdateProductUseCase _updateProductUseCase = updateProductUseCase;
+    private readonly IDialogService _dialogService = dialogService;
     private readonly IToastService _toastService = toastService;
 
     public override string Title => "Produtos";
@@ -57,14 +60,17 @@ public partial class ProductsViewModel(
     public bool IsPriceEnabled => FormCategory.HasOwnPrice();
     public bool IsEditing => SelectedProduct is not null;
 
-    private bool HasChanges => SelectedProduct is not null
-        && (FormName.Trim() != SelectedProduct.Name
+    private bool HasChanges => SelectedProduct is null
+        ? !string.IsNullOrWhiteSpace(FormName) || FormPrice is not null
+        : FormName.Trim() != SelectedProduct.Name
             || FormCategory != SelectedProduct.Category
-            || FormPrice != SelectedProduct.Price);
+            || FormPrice != SelectedProduct.Price;
 
     private bool CanSave => !IsEditing || HasChanges;
 
     public override void OnNavigatedTo() => LoadProductsCommand.Execute(null);
+
+    public override Task<bool> CanLeave() => ConfirmDiscard();
 
     [RelayCommand]
     private async Task LoadProducts()
@@ -88,33 +94,46 @@ public partial class ProductsViewModel(
     [RelayCommand]
     private async Task SelectCategory(ProductCategory? category)
     {
+        if (!await ConfirmDiscard())
+        {
+            OnPropertyChanged(nameof(SelectedCategory));
+            return;
+        }
+
         SelectedCategory = category;
         await LoadProducts();
     }
 
     [RelayCommand]
-    private async Task ShowActiveProducts()
-    {
-        ShowActive = true;
-        await LoadProducts();
-    }
+    private Task ShowActiveProducts() => ChangeStatus(showActive: true);
 
     [RelayCommand]
-    private async Task ShowInactiveProducts()
-    {
-        ShowActive = false;
-        await LoadProducts();
-    }
+    private Task ShowInactiveProducts() => ChangeStatus(showActive: false);
 
     [RelayCommand]
-    private void NewProduct()
+    private async Task NewProduct()
     {
+        if (!await ConfirmDiscard())
+            return;
+
         SelectedProduct = null;
         FillForm();
     }
 
     [RelayCommand]
-    private void EditProduct(ResponseProduct product) => SelectedProduct = product;
+    private async Task EditProduct(ResponseProduct product)
+    {
+        if (product == SelectedProduct)
+            return;
+
+        if (!await ConfirmDiscard())
+        {
+            OnPropertyChanged(nameof(SelectedProduct));
+            return;
+        }
+
+        SelectedProduct = product;
+    }
 
     [RelayCommand]
     private void CancelForm() => FillForm();
@@ -184,6 +203,27 @@ public partial class ProductsViewModel(
         SelectedProduct = Products.FirstOrDefault(product => product.Id == productId);
     }
 
+    private async Task<bool> ConfirmDiscard()
+    {
+        if (HasChanges is false)
+            return true;
+
+        var message = SelectedProduct is null
+            ? "Você começou a cadastrar um produto e não salvou."
+            : $"Você alterou \"{SelectedProduct.Name}\" e não salvou.";
+
+        var discard = await _dialogService.Confirm(
+            "Descartar as alterações?",
+            message,
+            "Descartar",
+            "Continuar editando");
+
+        if (discard)
+            FillForm();
+
+        return discard;
+    }
+
     private void FillForm()
     {
         FormErrors.Clear();
@@ -191,5 +231,17 @@ public partial class ProductsViewModel(
         FormName = SelectedProduct?.Name ?? string.Empty;
         FormCategory = SelectedProduct?.Category ?? SelectedCategory ?? ProductCategory.Protein;
         FormPrice = SelectedProduct?.Price;
+    }
+
+    private async Task ChangeStatus(bool showActive)
+    {
+        if (!await ConfirmDiscard())
+        {
+            OnPropertyChanged(nameof(ShowActive));
+            return;
+        }
+
+        ShowActive = showActive;
+        await LoadProducts();
     }
 }

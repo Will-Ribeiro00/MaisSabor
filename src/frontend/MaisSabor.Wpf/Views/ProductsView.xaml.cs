@@ -1,15 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows;
+﻿using MaisSabor.Communication.Responses;
+using MaisSabor.Wpf.ViewModels;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace MaisSabor.Wpf.Views;
 /// <summary>
@@ -24,7 +15,12 @@ public partial class ProductsView : UserControl
 
     private void ProductsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (ProductsList.SelectedItem is not null)
-            ProductsList.ScrollIntoView(ProductsList.SelectedItem);
+        if (ProductsList.SelectedItem is not ResponseProduct product)
+            return;
+
+        ProductsList.ScrollIntoView(product);
+
+        if (DataContext is ProductsViewModel viewModel)
+            viewModel.EditProductCommand.Execute(product);
     }
 }
