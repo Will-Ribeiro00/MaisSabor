@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MaisSabor.Application.UseCases.Products.Deactivate;
 using MaisSabor.Application.UseCases.Products.GetAll;
+using MaisSabor.Application.UseCases.Products.Reactivate;
 using MaisSabor.Application.UseCases.Products.Register;
 using MaisSabor.Application.UseCases.Products.Update;
 using MaisSabor.Communication.Requests;
@@ -18,12 +20,16 @@ public partial class ProductsViewModel(
     IGetProductsUseCase getProductsUseCase,
     IRegisterProductUseCase registerProductUseCase,
     IUpdateProductUseCase updateProductUseCase,
+    IDeactivateProductUseCase deactivateProductUseCase,
+    IReactivateProductUseCase reactivateProductUseCase,
     IDialogService dialogService,
     IToastService toastService) : ScreenViewModel
 {
     private readonly IGetProductsUseCase _getProductsUseCase = getProductsUseCase;
     private readonly IRegisterProductUseCase _registerProductUseCase = registerProductUseCase;
     private readonly IUpdateProductUseCase _updateProductUseCase = updateProductUseCase;
+    private readonly IDeactivateProductUseCase _deactivateProductUseCase = deactivateProductUseCase;
+    private readonly IReactivateProductUseCase _reactivateProductUseCase = reactivateProductUseCase;
     private readonly IDialogService _dialogService = dialogService;
     private readonly IToastService _toastService = toastService;
 
@@ -34,7 +40,10 @@ public partial class ProductsViewModel(
     public ObservableCollection<string> FormErrors { get; } = [];
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowInactive))]
     private bool _showActive = true;
+
+    public bool ShowInactive => !ShowActive;
 
     [ObservableProperty]
     private ProductCategory? _selectedCategory;
@@ -109,6 +118,39 @@ public partial class ProductsViewModel(
 
     [RelayCommand]
     private Task ShowInactiveProducts() => ChangeStatus(showActive: false);
+
+    [RelayCommand]
+    private async Task DeactivateProduct(ResponseProduct product)
+    {
+        if (!await ConfirmDiscard())
+            return;
+
+        var confirmed = await _dialogService.Confirm(
+            $"Inativar \"{product.Name}\"?",
+            "O produto deixará de aparecer no catálogo, mas poderá ser reativado a qualquer momento pelo filtro \"Inativos\".",
+            "Inativar",
+            "Cancelar");
+
+        if (!confirmed)
+            return;
+
+        await _deactivateProductUseCase.Execute(product.Id);
+        _toastService.Show($"Produto inativado com sucesso: \"{product.Name}\"");
+
+        await LoadProducts();
+    }
+
+    [RelayCommand]
+    private async Task ReactivateProduct(ResponseProduct product)
+    {
+        if (!await ConfirmDiscard())
+            return;
+
+        await _reactivateProductUseCase.Execute(product.Id);
+        _toastService.Show($"Produto reativado com sucesso: \"{product.Name}\"");
+
+        await LoadProducts();
+    }
 
     [RelayCommand]
     private async Task NewProduct()

@@ -10,6 +10,8 @@
     <StreamGeometry x:Key="PlusIconGeometry">M12 5V19M5 12H19</StreamGeometry>
     <!-- icone_lapis -->
     <StreamGeometry x:Key="PencilIconGeometry">M17 3C18.1 1.9 19.9 1.7 21.2 3C22.5 4.3 22.1 5.9 21 7L7.5 20.5L2 22L3.5 16.5L17 3Z M15 5L19 9 M3.5 16.5L7.5 20.5</StreamGeometry>
+    <!-- icone_lixeira -->
+    <StreamGeometry x:Key="TrashIconGeometry">M3 6H21 M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6 M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6 M10 11V17M14 11V17</StreamGeometry>
 
     <Style x:Key="IconStyle" TargetType="Path">
         <Setter Property="Width" Value="16" />
